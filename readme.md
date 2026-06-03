@@ -16,12 +16,15 @@
    - Sett hardkodet semester øverst i filen. Du skriver det semesteret du vil
      sende KE for, ikke det semesteret som nødvendigvis er nå.
 2. Kjør `$ main.py`. Dette vil hente alle emnene, og skrive de til
-   [courses.js](./courses.js), sortert.
+   [courses.js](./courses.js), sortert. Du vil måtte innstallere
+   [BeautifulSoup](https://pypi.org/project/beautifulsoup4/) hvis du ikke har
+   det fra før, `$ pip install beautifulsoup4`. Dette er en pakke som brukes for
+   å ekstrahere info fra nettsidene til UiO.
+   - En liste med `{ code: 'IN5700', name: 'Tåke og Sky Databehandling', level: 'master',
+semester: 'h25' },`, for alle emner
    - [course_codes.py](./course_codes.py) er en ressursfil, som gjør det
      faktiske arbeidet. Den kjøres aldri direkte. Der kan man også endre
      IFI-spesifikke ting for å bruke dette opplegget et annet sted på UiO.
-   - En liste med `{ code: 'IN5700', name: 'Tåke og Sky Databehandling', level: 'master',
-semester: 'h25' },`, for alle emner
 3. Tilpass [console.js](./console.js) utifra din kontekst. **NB**: Alle
    endringer må gjøres både for `console.js` **og**
    [console-ENGELSK.js](./console-ENGELSK.js) (fortrinnsvis med forskjellige emner).
