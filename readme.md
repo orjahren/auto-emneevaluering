@@ -1,8 +1,7 @@
 # Scripts for å sende ut Nettskjema-kursevaluering til hele IFI
 
 - Henter en liste med alle IFI-emner fra Vortex/nettsidene til UiO
-- Sorterer de mellom bachelor/master
-  - Så master-emnene kan få engelsk skjema
+  - Sorterer de mellom bachelor/master, så master-emnene kan få engelsk skjema
 - Genererer et "script" man paster i konsollen inne på Nettskjema. Det scriptet
   vil for hvert emne:
   - Opprette skjema fra mal som ligger _i_ scriptet
