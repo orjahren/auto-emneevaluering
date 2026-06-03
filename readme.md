@@ -17,7 +17,7 @@
      ikke ønsker å sende ut KE for
    - Sett hardkodet semester øverst i filen. Du skriver det semesteret du vil
      sende KE for, ikke det semesteret som nødvendigvis er nå.
-2. Kjør `$ main.py`. Dette vil hente alle emnene, og skrive de til
+2. Kjør `$ python main.py`. Dette vil hente alle emnene, og skrive de til
    [courses.js](./courses.js), sortert. Du vil måtte innstallere
    [BeautifulSoup](https://pypi.org/project/beautifulsoup4/) hvis du ikke har
    det fra før, `$ pip install beautifulsoup4`. Dette er en pakke som brukes for
