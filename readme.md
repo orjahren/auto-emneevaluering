@@ -9,7 +9,9 @@
 
 ## Brukerguide
 
-0. Gå på [IFI](https://ifi.uio.no), vær i [FUI](https://ififui.no), og vær ansatt på [UiO](https://uio.no)
+0. Gå på [IFI](https://ifi.uio.no), vær i [FUI](https://ififui.no), og ha
+   tilgang til [emneevalueringsfunksjonaliteten til
+   Nettskjema](https://www.uio.no/for-ansatte/arbeidsstotte/sta/kvalitetssystem/emneevaluering/emneevaluering-i-nettskjema.html).
 1. Åpne [main.py](./main.py) i din editor of choice
    - Tilpass `BLAKCLISTED_COURSES` utifra hva som måtte ligge på Vortex, som du
      ikke ønsker å sende ut KE for
