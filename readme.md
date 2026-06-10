@@ -61,7 +61,7 @@ Husk å se over både (1) skjema-_innhold_, og (2) skjema-innstillinger. Viktig.
 
 ## Disclaimer
 
-Dette er basically hackathon-kode laget for å slukke branner. Det gjorde jobben H25,
+Dette er basically hackathon-kode laget for å slukke branner. Det gjorde jobben H25 OG V26(!),
 men det er ikke vakkert :)
 
 All bruk på eget ansvar.
