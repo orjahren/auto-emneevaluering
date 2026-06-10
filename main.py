@@ -1,7 +1,7 @@
 from typing import List
 from course_codes import CourseCode, Level, SemesterCode, VortexCourse, get_relevant_courses
 
-SEMESTER: SemesterCode = "h25"
+SEMESTER: SemesterCode = "v26"
 
 
 def get_courses(levels: List[Level] = ["bachelor", "master"]) -> List[VortexCourse]:
@@ -9,13 +9,6 @@ def get_courses(levels: List[Level] = ["bachelor", "master"]) -> List[VortexCour
     Hent relevante kurs for KE basert på semester og nivå.
     """
     BLACKLISTED_COURSES: List[CourseCode] = [
-        "IN3280",  # Forskerlinja 1
-        "IN5360",  # Forskerlinja 2
-        "IN2160"  # Probabilistisk maskinlæring, kommer med på filteret :shrug: Tror det er et nytt emne
-        "IN-GEO1900",  # 1900 edge case
-        "IN-KJM1900",  # 1900 edge case
-        "IN1900",  # 1900 edge case
-        "IN-GEO1900"  # 1900 edge case
     ]
 
     return get_relevant_courses(

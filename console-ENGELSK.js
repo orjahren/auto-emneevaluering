@@ -1,12 +1,12 @@
 const basePayload = {
   formSettings: {
     editorsContactEmail: "ke@ififui.no",
-    openFrom: "2026-01-11T00:00:00",
-    openTo: "2026-03-01T00:00:00",
+    openFrom: "2026-06-11T00:00:00",
+    openTo: "2026-07-15T00:00:00",
 
     formType: "COURSE_EVALUATION",
     scoreResultDisplayType: "NONE",
-    title: "Course evaluation INXXXX - H2025 TEMPLATE kopi",
+    title: "Course evaluation INXXXX - V2026",
     collectsPersonalData: false,
     sensitivePersonalDataCollected: false,
     personalDataSharedOutsideInstitutionWith: null,
@@ -14,7 +14,6 @@ const basePayload = {
     personalDataPurposeDescription: null,
     languageCode: "en",
     shouldHideProgressBar: false,
-    shouldPreventDataManipulation: false,
     codebookActivated: true,
     maxSubmissionsForm: null,
     maxSubmissionsPerson: 1,
@@ -45,6 +44,14 @@ const basePayload = {
         type: "LOCAL",
       },
       {
+        personId: 1016755,
+        username: "peterhp@uio.no",
+        name: "Peter Hjelle Petersen-Øverleir",
+        email: "peterhp@uio.no",
+        type: "LOCAL",
+        unit: "IFI",
+      },
+      {
         personId: 3179329,
         username: "a6bda462-18ee-4ad2-8661-f3bee122e91f@apiclient",
         name: "FUI-KE",
@@ -65,7 +72,7 @@ const basePayload = {
       questionId: null,
       text: null,
       description:
-        '<div style="color:#263238;padding:5px 10px">\n<p><strong>Welcome to FUI&#39;s course evaluation for the fall of 2025!</strong></p>\n<p><strong>The Department of Informatics Student Council (FUI) conducts this survey every semester, and it provides a valuable tool for improving th<span style="font-size:1.1em">e overall quality of the learning environment at IFI.</span></strong></p>\n<p> </p>\n<p><strong><span style="font-size:1.1em">Thank you for participating! </span></strong></p>\n</div>\n<div style="border-radius:10px;color:black;padding:5px 10px">\n<p>Thank you again!</p>\n</div>',
+        '<div style="color:#263238;padding:5px 10px">\n<p><strong>Welcome to FUI&#39;s course evaluation for the spring of 2026!</strong></p>\n<p><strong>The Department of Informatics Student Council (FUI) conducts this survey every semester, and it provides a valuable tool for improving th<span style="font-size:1.1em">e overall quality of the learning environment at IFI.</span></strong></p>\n<p> </p>\n<p><strong><span style="font-size:1.1em">Thank you for participating! </span></strong></p>\n</div>\n<div style="border-radius:10px;color:black;padding:5px 10px">\n<p>Thank you again!</p>\n</div>',
       elementType: "TEXT",
       dateFormat: null,
       sequence: 1,
@@ -4393,7 +4400,12 @@ const basePayload = {
 
 const cloneBasePayload = () => JSON.parse(JSON.stringify(basePayload));
 
-const commonHeaders = {};
+const commonHeaders = {
+  accept: "*/*",
+  "content-type": "application/json",
+  "x-csrf-token":
+    "ZUrfySNPFsrYlYLVgg1x+8/Iul7nbDxl6fSjh0pCR/iClve+vT2/Ncx+K4qrFsxdbaNgCRYTOLeIPKNZ3Kiv2w==",
+};
 
 const createFormByPayload = async (payload) => {
   try {
@@ -4420,14 +4432,14 @@ const createFormByPayload = async (payload) => {
 const courseCodeToFormId = async (courseCode) => {
   const mutatedPayload = cloneBasePayload();
   mutatedPayload.formSettings.title =
-    "Course evaluation " + courseCode.toUpperCase().trim() + " - H2025";
+    "Course evaluation " + courseCode.toUpperCase().trim() + " - V2026";
   return createFormByPayload(mutatedPayload);
 };
 
 const sendInvitations = async (formId, courseCode, inviteTimestamp) => {
   const payload = {
     courseCode: courseCode,
-    semester: "H25",
+    semester: "V26",
     isExamStudentsOnly: false,
     sendAfterDate: inviteTimestamp,
   };
@@ -4471,60 +4483,45 @@ const run = async (courseCodes, inviteTimestamp) => {
   }
 };
 
-const INVITE_TIMESTAMP = "2026-01-12T09:00:00Z";
+const INVITE_TIMESTAMP = "2026-06-11T12:00:00Z";
 
 const prod_courses = [
-
-  { code: 'IN-STK5000', name: 'Ansvarlig datavitenskap', level: 'master', semester: 'h25' },
-  { code: 'IN4015', name: 'Ultralydavbildning', level: 'master', semester: 'h25' },
-  { code: 'IN4050', name: 'Introduksjon til kunstig intelligens og maskinlæring', level: 'master', semester: 'h25' },
-  { code: 'IN4070', name: 'Logikk', level: 'master', semester: 'h25' },
-  { code: 'IN4080', name: 'Natural Language Processing', level: 'master', semester: 'h25' },
-  { code: 'IN4120', name: 'Søketeknologi', level: 'master', semester: 'h25' },
-  { code: 'IN4150', name: 'Digitale økosystemer', level: 'master', semester: 'h25' },
-  { code: 'IN4190', name: 'Digital signalbehandling', level: 'master', semester: 'h25' },
-  { code: 'IN4210', name: 'Network and Communications Security', level: 'master', semester: 'h25' },
-  { code: 'IN4220', name: 'Å forstå bruk før bruk', level: 'master', semester: 'h25' },
-  { code: 'IN4230', name: 'Nettverk', level: 'master', semester: 'h25' },
-  { code: 'IN4260MCT', name: 'Networked Systems and Creative Computing', level: 'master', semester: 'h25' },
-  { code: 'IN4270', name: 'Digital Business Development', level: 'master', semester: 'h25' },
-  { code: 'IN4340', name: 'Deltakende kvalitative forskningsmetoder', level: 'master', semester: 'h25' },
-  { code: 'IN5020', name: 'Distribuerte systemer', level: 'master', semester: 'h25' },
-  { code: 'IN5040', name: 'Advanced Database Systems for Big Data', level: 'master', semester: 'h25' },
-  { code: 'IN5060', name: 'Kvantitativ ytelsesanalyse', level: 'master', semester: 'h25' },
-  { code: 'IN5070', name: 'The future internet protocols', level: 'master', semester: 'h25' },
-  { code: 'IN5100', name: 'Utvalgte emner i omskrivningslogikk', level: 'master', semester: 'h25' },
-  { code: 'IN5110', name: 'Specification and Verification of Parallel Systems', level: 'master', semester: 'h25' },
-  { code: 'IN5130', name: 'Uangripelige IT-systemer', level: 'master', semester: 'h25' },
-  { code: 'IN5140', name: 'Smarte prosesser og smidige metoder i systemutvikling', level: 'master', semester: 'h25' },
-  { code: 'IN5150', name: 'Recent Advancements in Internet Protocols', level: 'master', semester: 'h25' },
-  { code: 'IN5170', name: 'Modeller for parallellitet', level: 'master', semester: 'h25' },
-  { code: 'IN5180', name: 'Analog Microelectronics Design', level: 'master', semester: 'h25' },
-  { code: 'IN5190', name: 'Design for Sustainability', level: 'master', semester: 'h25' },
-  { code: 'IN5200', name: 'Avansert digital systemkonstruksjon', level: 'master', semester: 'h25' },
-  { code: 'IN5210', name: 'Information Systems', level: 'master', semester: 'h25' },
-  { code: 'IN5230', name: 'Elektrisk støy - beregning og mottiltak', level: 'master', semester: 'h25' },
-  { code: 'IN5240', name: 'Design av CMOS RF-integrete kretser', level: 'master', semester: 'h25' },
-  { code: 'IN5290', name: 'Ethical Hacking', level: 'master', semester: 'h25' },
-  { code: 'IN5310', name: 'Advanced Deep Learning for Image Analysis', level: 'master', semester: 'h25' },
-  { code: 'IN5320', name: 'Development in platform ecosystems', level: 'master', semester: 'h25' },
-  { code: 'IN5350', name: 'Design av CMOS bildesensor', level: 'master', semester: 'h25' },
-  { code: 'IN5370', name: 'IKT og Globale Ulikheter', level: 'master', semester: 'h25' },
-  { code: 'IN5390', name: 'ICT for Development: Building a Better World?', level: 'master', semester: 'h25' },
-  { code: 'IN5440', name: 'Selected topics in static analysis', level: 'master', semester: 'h25' },
-  { code: 'IN5460', name: 'Kunstig intelligens for energiinformatikk', level: 'master', semester: 'h25' },
-  { code: 'IN5470', name: 'Avansert forskningstema i design av IT', level: 'master', semester: 'h25' },
-  { code: 'IN5480', name: 'Spesialisering innen forskning i design av IT', level: 'master', semester: 'h25' },
-  { code: 'IN5490', name: 'Advanced Topics in Artificial Intelligence for Intelligent Systems', level: 'master', semester: 'h25' },
-  { code: 'IN5500', name: 'IT-støttet samarbeid', level: 'master', semester: 'h25' },
-  { code: 'IN5510', name: 'Deltakende eksperimentell design', level: 'master', semester: 'h25' },
-  { code: 'IN5530', name: 'Research Through Design', level: 'master', semester: 'h25' },
-  { code: 'IN5540', name: 'Privacy by Design', level: 'master', semester: 'h25' },
-  { code: 'IN5560', name: 'Datastyring', level: 'master', semester: 'h25' },
-  { code: 'IN5590', name: 'Hurtig modellframstilling av robotikksystemer', level: 'master', semester: 'h25' },
-  { code: 'IN5620', name: 'Interaction with AI and autonomous systems', level: 'master', semester: 'h25' },
-  { code: 'IN5700', name: 'Tåke og Sky Databehandling', level: 'master', semester: 'h25' },
-
+  { code: 'IN4000', name: 'Operativsystemer', level: 'master', semester: 'v26' },
+  { code: 'IN4011', name: 'Transformativt design', level: 'master', semester: 'v26' },
+  { code: 'IN4020', name: 'Databasesystemer', level: 'master', semester: 'v26' },
+  { code: 'IN4030', name: 'Introduksjon til bioinformatikk', level: 'master', semester: 'v26' },
+  { code: 'IN4060', name: 'Semantiske teknologier', level: 'master', semester: 'v26' },
+  { code: 'IN4140', name: 'Introduksjon til robotikk', level: 'master', semester: 'v26' },
+  { code: 'IN4160', name: 'Digital systemkonstruksjon', level: 'master', semester: 'v26' },
+  { code: 'IN4170', name: 'Microelectronics', level: 'master', semester: 'v26' },
+  { code: 'IN4180', name: 'Cyber Operations', level: 'master', semester: 'v26' },
+  { code: 'IN4200', name: 'High-Performance Computing and Numerical Projects', level: 'master', semester: 'v26' },
+  { code: 'IN4240', name: 'Testing av programvare', level: 'master', semester: 'v26' },
+  { code: 'IN4310', name: 'Deep Learning for Image Analysis', level: 'master', semester: 'v26' },
+  { code: 'IN4330', name: 'Effektiv parallellprogrammering', level: 'master', semester: 'v26' },
+  { code: 'IN4380', name: 'Digital Transformation of Healthcare', level: 'master', semester: 'v26' },
+  { code: 'IN5000', name: 'Qualitative Research Methods', level: 'master', semester: 'v26' },
+  { code: 'IN5010', name: 'Design, Technology and Society', level: 'master', semester: 'v26' },
+  { code: 'IN5031', name: 'Protokoller og AI for fremtidens Internet', level: 'master', semester: 'v26' },
+  { code: 'IN5050', name: 'Programming heterogeneous multi-core architectures', level: 'master', semester: 'v26' },
+  { code: 'IN5080', name: 'Sikkerhets- og risikostyring', level: 'master', semester: 'v26' },
+  { code: 'IN5090', name: 'Health data and decision-making', level: 'master', semester: 'v26' },
+  { code: 'IN5120', name: 'Tangible interaction', level: 'master', semester: 'v26' },
+  { code: 'IN5160', name: 'Digital Leadership', level: 'master', semester: 'v26' },
+  { code: 'IN5220', name: 'Advanced mixed-signal CMOS integrated circuit design', level: 'master', semester: 'v26' },
+  { code: 'IN5250', name: 'Seminar i aksjonsforskning', level: 'master', semester: 'v26' },
+  { code: 'IN5260', name: 'Low Power IoT nodes', level: 'master', semester: 'v26' },
+  { code: 'IN5340', name: 'Statistisk signalbehandling', level: 'master', semester: 'v26' },
+  { code: 'IN5380', name: 'Kompilatorteknikk', level: 'master', semester: 'v26' },
+  { code: 'IN5410', name: 'Energiinformatikk', level: 'master', semester: 'v26' },
+  { code: 'IN5420', name: 'Distributed Blockchain Technologies', level: 'master', semester: 'v26' },
+  { code: 'IN5431', name: 'IT and Management', level: 'master', semester: 'v26' },
+  { code: 'IN5450', name: 'Array Signal Processing', level: 'master', semester: 'v26' },
+  { code: 'IN5470', name: 'Avansert forskningstema i design av IT', level: 'master', semester: 'v26' },
+  { code: 'IN5550', name: 'Neural Methods in Natural Language Processing', level: 'master', semester: 'v26' },
+  { code: 'IN5580', name: 'Computability theory', level: 'master', semester: 'v26' },
+  { code: 'IN5590', name: 'Hurtig modellframstilling av robotikksystemer', level: 'master', semester: 'v26' },
+  { code: 'IN5630', name: 'Programming Language Implementation and Formalisation', level: 'master', semester: 'v26' },
 ];
 
 const courseCodes = prod_courses.map((c) => c.code);

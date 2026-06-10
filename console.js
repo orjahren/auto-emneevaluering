@@ -1,12 +1,12 @@
 const basePayload = {
   formSettings: {
     editorsContactEmail: "ke@ififui.no",
-    openFrom: "2026-01-11T00:00:00",
-    openTo: "2026-03-01T00:00:00",
+    openFrom: "2026-06-11T00:00:00",
+    openTo: "2026-07-15T00:00:00",
 
     formType: "COURSE_EVALUATION",
     scoreResultDisplayType: "NONE",
-    title: "Kursevaluering INXXXX - H2025",
+    title: "Kursevaluering INXXXX - V2026",
     collectsPersonalData: false,
     sensitivePersonalDataCollected: false,
     personalDataSharedOutsideInstitutionWith: null,
@@ -14,7 +14,6 @@ const basePayload = {
     personalDataPurposeDescription: null,
     languageCode: "nb",
     shouldHideProgressBar: false,
-    shouldPreventDataManipulation: false,
     codebookActivated: true,
     maxSubmissionsForm: null,
     maxSubmissionsPerson: 1,
@@ -29,7 +28,7 @@ const basePayload = {
     emailInvitationText:
       "<p>Fagutvalget ved Institutt for informatikk (FUI) gjennomfører hvert semester en avsluttende evaluering av alle kurs. Din tilbakemelding er viktig for å kunne forbedre undervisningstilbudet ved instituttet. I den forbindelse ber vi om at du tar deg noen minutter til å gi tilbakemelding på kurset.</p>\n<p>En publisert utgave av tidligere kursevalueringer kan du finne her: https://www.mn.uio.no/ifi/livet-rundt-studiene/organisasjoner/fui-kk/kursevaluering/ (logg inn med din UiO-bruker). Rapport basert på dine og dine medstudenters tilbakemeldinger publiseres i februar - takk for dine innspill! Husk også å nominere din favorittforeleser eller favorittgruppelærer til Ifi-studentenes undervisningspris i evalueringsskjemaet! This is an invitation to participate in an evaluation of the course you are taking. The questionnaire is in Norwegian only, but you may answer in English.</p>",
     emailReminderText:
-      "<p>Hei! Din tilbakemelding blir brukt og gjør en forskjell! Takk for bidraget på forhåd - vi i FUI og faglærerne setter stor pris på all respons.</p>\n<p>Her blir tidligere kursevalueringer publisert: https://www.mn.uio.no/ifi/livet-rundt-studiene/organisasjoner/fui-kk/kursevaluering/ (Logg inn med din UiO bruker). Takk for hjelpen!</p>",
+      "<p>Hei! Din tilbakemelding blir brukt og gjør en forskjell! Takk for bidraget på forhånd - vi i FUI og faglærerne setter stor pris på all respons.</p>\n<p>Her blir tidligere kursevalueringer publisert: https://www.mn.uio.no/ifi/livet-rundt-studiene/organisasjoner/fui-kk/kursevaluering/ (Logg inn med din UiO bruker). Takk for hjelpen!</p>",
     automaticReminderIntervalInDays: 22,
     recurringInvitationNumber: null,
     recurringInvitationIntervalInDays: null,
@@ -43,6 +42,14 @@ const basePayload = {
         name: "Oliver Ruste Jahren",
         email: "oliverrj@uio.no",
         type: "LOCAL",
+      },
+      {
+        personId: 1016755,
+        username: "peterhp@uio.no",
+        name: "Peter Hjelle Petersen-Øverleir",
+        email: "peterhp@uio.no",
+        type: "LOCAL",
+        unit: "IFI",
       },
       {
         personId: 3179329,
@@ -63,7 +70,7 @@ const basePayload = {
     {
       elementId: 8721273,
       questionId: null,
-      text: "Velkommen til kursevaluering for høsten 2025!",
+      text: "Velkommen til kursevaluering for våren 2026!",
       description: null,
       elementType: "HEADING",
       dateFormat: null,
@@ -4110,7 +4117,13 @@ const basePayload = {
 
 const cloneBasePayload = () => JSON.parse(JSON.stringify(basePayload));
 
-const commonHeaders = {};
+const commonHeaders = {
+  accept: "*/*",
+  "accept-language": "en-US,en;q=0.6",
+  "content-type": "application/json",
+  "x-csrf-token":
+    "ZUrfySNPFsrYlYLVgg1x+8/Iul7nbDxl6fSjh0pCR/iClve+vT2/Ncx+K4qrFsxdbaNgCRYTOLeIPKNZ3Kiv2w==",
+};
 
 const createFormByPayload = async (payload) => {
   try {
@@ -4137,14 +4150,14 @@ const createFormByPayload = async (payload) => {
 const courseCodeToFormId = async (courseCode) => {
   const mutatedPayload = cloneBasePayload();
   mutatedPayload.formSettings.title =
-    "Kursevaluering " + courseCode.toUpperCase().trim() + " - H2025";
+    "Kursevaluering " + courseCode.toUpperCase().trim() + " - V2026";
   return createFormByPayload(mutatedPayload);
 };
 
 const sendInvitations = async (formId, courseCode, inviteTimestamp) => {
   const payload = {
     courseCode: courseCode,
-    semester: "H25",
+    semester: "V26",
     isExamStudentsOnly: false,
     sendAfterDate: inviteTimestamp,
   };
@@ -4161,7 +4174,7 @@ const sendInvitations = async (formId, courseCode, inviteTimestamp) => {
 
     if (!response.ok) {
       throw new Error(
-        `Invitation sending failed with status ${response.status}`
+        `Invitation sending failed with status ${response.status}`,
       );
     }
 
@@ -4188,45 +4201,42 @@ const run = async (courseCodes, inviteTimestamp) => {
   }
 };
 
-const INVITE_TIMESTAMP = "2026-01-12T09:00:00Z";
+const INVITE_TIMESTAMP = "2026-06-11T12:00:00Z";
 
-const prod_courses =   [
+const prod_courses = [
+  { code: 'IN1000', name: 'Introduksjon til objektorientert programmering', level: 'bachelor', semester: 'v26' },
+  { code: 'IN1010', name: 'Objektorientert programmering', level: 'bachelor', semester: 'v26' },
+  { code: 'IN1030', name: 'Systemer, krav og konsekvenser', level: 'bachelor', semester: 'v26' },
+  { code: 'IN1060', name: 'Bruksorientert design', level: 'bachelor', semester: 'v26' },
+  { code: 'IN1080', name: 'Mekatronikk', level: 'bachelor', semester: 'v26' },
+  { code: 'IN1150', name: 'Logiske metoder', level: 'bachelor', semester: 'v26' },
+  { code: 'IN1160', name: 'Introduksjon til maskinlæring', level: 'bachelor', semester: 'v26' },
+  { code: 'IN2000', name: 'Software Engineering med prosjektarbeid', level: 'bachelor', semester: 'v26' },
+  { code: 'IN2080', name: 'Beregninger og kompleksitet', level: 'bachelor', semester: 'v26' },
+  { code: 'IN2100', name: 'Logikk for distribuerte systemer', level: 'bachelor', semester: 'v26' },
+  { code: 'IN2140', name: 'Introduksjon til operativsystemer og datakommunikasjon', level: 'bachelor', semester: 'v26' },
+  { code: 'IN2150', name: 'IT i organisasjoner', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3000', name: 'Operativsystemer', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3010', name: 'Transformativt design', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3020', name: 'Databasesystemer', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3030', name: 'Effektiv parallellprogrammering', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3060', name: 'Semantiske teknologier', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3090', name: 'Prosjektoppgave i informatikk: Digital økonomi og ledelse', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3140', name: 'Introduksjon til robotikk', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3160', name: 'Digital systemkonstruksjon', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3170', name: 'Microelectronics', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3200', name: 'High-Performance Computing and Numerical Projects', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3240', name: 'Testing av programvare', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3260', name: 'Prosjektoppgave i informatikk: datakommunikasjon', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3290', name: 'Digital teknologi og samfunn', level: 'bachelor', semester: 'v26' },
+  { code: 'IN3310', name: 'Dyp læring for bildeanalyse', level: 'bachelor', semester: 'v26' },
+  { code: 'INEC1810', name: 'Marknad, markedsføring og produktutvikling', level: 'bachelor', semester: 'v26' },
+  { code: 'INEC1831', name: 'Strategi', level: 'bachelor', semester: 'v26' },
+];
 
-  // { code: 'IN1000', name: 'Introduksjon til objektorientert programmering', level: 'bachelor', semester: 'h25' },
-  { code: 'IN1020', name: 'Introduksjon til datateknologi', level: 'bachelor', semester: 'h25' },
-  // { code: 'IN1050', name: 'Introduksjon til design, bruk, interaksjon', level: 'bachelor', semester: 'h25' },
-  { code: 'IN1140', name: 'Introduksjon til språkteknologi', level: 'bachelor', semester: 'h25' },
-  { code: 'IN1150', name: 'Logiske metoder', level: 'bachelor', semester: 'h25' },
-  { code: 'IN1910', name: 'Programmering for naturvitenskapelige anvendelser', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2010', name: 'Algoritmer og datastrukturer', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2020', name: 'Metoder i interaksjonsdesign', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2031', name: 'Prosjektoppgave i programmering', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2040', name: 'Funksjonell programmering', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2060', name: 'Digitalteknikk og datamaskinarkitektur', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2090', name: 'Databaser og datamodellering', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2120', name: 'Informasjonssikkerhet', level: 'bachelor', semester: 'h25' },
-  { code: 'IN2160', name: 'Probabilistisk maskinlæring', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3015', name: 'Ultralydavbildning', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3040', name: 'Programmeringsspråk', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3050', name: 'Introduksjon til kunstig intelligens og maskinlæring', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3070', name: 'Logikk', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3090', name: 'Prosjektoppgave i informatikk: Digital økonomi og ledelse', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3120', name: 'Søketeknologi', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3130', name: 'Algoritmer: Design og effektivitet', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3190', name: 'Digital signalbehandling', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3210', name: 'Network and Communications Security', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3220', name: 'Å forstå bruk før bruk', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3230', name: 'Nettverk', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3250', name: 'Prosjektoppgave i informatikk: interaksjonsdesign', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3260', name: 'Prosjektoppgave i informatikk: datakommunikasjon', level: 'bachelor', semester: 'h25' },
-  { code: 'IN3370', name: 'Digital bildebehandling og analyse', level: 'bachelor', semester: 'h25' },
-  { code: 'INEC1810', name: 'Marknad, markedsføring og produktutvikling', level: 'bachelor', semester: 'h25' },
-  { code: 'INEC1821', name: 'Digital økonomi, organisering og ledelse', level: 'bachelor', semester: 'h25' },
 
-]
-
-const courseCodes = prod_courses.map(c => c.code);
+const courseCodes = prod_courses.map((c) => c.code);
 
 run(courseCodes, INVITE_TIMESTAMP).catch((error) =>
-  console.error("Unhandled error during run:", error)
+  console.error("Unhandled error during run:", error),
 );
